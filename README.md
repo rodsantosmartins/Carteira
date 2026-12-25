@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.23, de 25/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.25, de 25/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -12,7 +12,7 @@ A edição atual é a versão 1.23, de 25/12/2026, e cobre 14 fundos listados na
 
 Quem acompanha uma carteira de fundos imobiliários precisa, todo mês, abrir um PDF
 de 15 a 40 páginas por fundo, cada um em um formato, e ainda buscar fatos relevantes
-e notícias em outros sites. Com 14 fundos, são dezenas de documentos por trimestre.
+e notícias em outros sites. Com 18 fundos, são dezenas de documentos por trimestre.
 
 Este projeto consolida essa leitura em um só lugar, com o mesmo formato para todos
 os fundos, de modo que dê para:
@@ -27,15 +27,16 @@ os fundos, de modo que dê para:
 | Tipo                   | Fundos                                  |
 |------------------------|-----------------------------------------|
 | Shoppings              | XPML11, HGBS11, VISC11, PMLL11          |
-| Logística e industrial | VILG11, FIIB11                          |
-| Papel (CRI)            | VRTA11, RECR11                          |
+| Logística e industrial | HGLG11, BTLG11, VILG11, FIIB11          |
+| Papel (CRI)            | PCIP11, VRTA11, RECR11                  |
+| Multiestratégia        | RBRX11                                  |
 | Desenvolvimento        | TGAR11                                  |
 | Agro (terras e Fiagro) | RZTR11, KNCA11, CRAA11                  |
 | FI-Infra               | JURO11, IFRA11                          |
 
 ## O que a página mostra
 
-**Abertura.** Uma rua de 14 prédios, um por fundo. O prédio inteiro é o valor
+**Abertura.** Uma rua de 18 prédios, um por fundo. O prédio inteiro é o valor
 patrimonial da cota, e as janelas acesas mostram quanto disso o mercado paga (P/VP).
 
 **Visão geral.** Tabela com cota de mercado, valor patrimonial por cota, P/VP,
@@ -67,9 +68,16 @@ resultado cobre o que é distribuído, segundo os últimos relatórios.
 concentração e preço), com três níveis e a regra de cada um, e os pontos de atenção dos
 relatórios reunidos por tema.
 
-**Minha carteira.** Quem visita digita quantas cotas tem e vê valor, peso, renda mensal, P/VP
-e quanto está em risco alto. As quantidades ficam só no navegador (`localStorage`) e não são
-enviadas para nenhum servidor.
+**Minha carteira.** Aceita todos os FIIs, Fiagros, FI-Infra e ações negociados na B3 nos últimos
+12 meses, além dos 18 fundos com ficha. Quem visita digita o código e a quantidade e vê valor,
+peso, P/VP, renda por mês (média dos últimos 12 meses, sem previsão), yield, um gráfico de 12 meses com
+os proventos e a comparação com IFIX, IDIV, Selic e IPCA. As quantidades ficam só no navegador
+(`localStorage`) e não são enviadas para nenhum servidor. Há um botão para apagar tudo e outro
+para guardar uma cópia em arquivo. Esta parte lê os dados de `mercado.json`; sem ele, só os 18
+fundos com ficha têm preço.
+
+**Importar da B3.** Passo a passo para baixar os extratos na Área do Investidor da B3 e abrir
+aqui. Os arquivos são lidos no próprio navegador, sem envio.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 
@@ -90,13 +98,19 @@ enviadas para nenhum servidor.
 - **Comunicados e fatos relevantes:** B3 e listagens do Clube FII.
 - **Notícias:** veículos especializados, citados em cada item.
 - **Cotações:** séries históricas da B3, fechamento diário de 23/12/2016 a 23/12/2026.
-- **Rendimentos:** B3 nos últimos 12 meses; antes disso, Investidor10, com as datas
-  conferidas com as marcas de ex-rendimento da B3. Dois pagamentos antigos do IFRA11
+- **Rendimentos:** B3 nos últimos 12 meses e, antes disso, Investidor10. Em HGLG11, BTLG11,
+  RBRX11 e PCIP11, todos vieram do Investidor10. As datas foram conferidas com as marcas de
+  ex-rendimento da B3. Dois pagamentos antigos do IFRA11
   vieram do relatório do gestor.
-- **IFIX:** fechamento diário da B3.
+- **Proventos e desdobramentos dos demais ativos de Minha carteira:** consolidação de fontes
+  públicas (Investidor10, Dados B3, Rendia e outras), 12 meses, conferida com as marcas da B3.
+- **Valor patrimonial da cota em Minha carteira:** nos 18 fundos com ficha, o do relatório; nos
+  demais, os dados abertos da CVM (informe mensal dos FIIs e dos Fiagros, informe diário dos
+  FI-Infra).
+- **IFIX e IDIV:** fechamento diário da B3.
 - **Selic e IPCA:** Banco Central, séries 11 e 433.
 
-Levantamento atualizado em 24/12/2026. Doze fundos já tinham o relatório de novembro;
+Levantamento atualizado em 25/12/2026. Dezesseis fundos já tinham o relatório de novembro;
 TGAR11 e FIIB11 estavam no de outubro. O rodapé da página mostra a versão, o horário
 da atualização e a data das cotações.
 
@@ -124,8 +138,11 @@ da atualização e a data das cotações.
   rendimento, em até três relatórios, e pode incluir ganhos que não se repetem.
 - Os níveis de risco usam limites definidos neste projeto, descritos na própria guia. Servem
   para comparar os fundos entre si.
-- As cotas do HGBS11 foram ajustadas pelos desdobramentos de 2018 e de 2025. Direitos de
-  subscrição não entram na conta.
+- As cotas foram ajustadas pelos desdobramentos do HGBS11 (2018 e 2025), do HGLG11 (2018) e do
+  RBRX11 (2023). BTLG11 e PCIP11 incluem o período com os códigos antigos, TRXL11 e CVBI11.
+  Direitos de subscrição não entram na conta.
+- Em Minha carteira, os juros sobre capital próprio entram sem o imposto retido na fonte
+  (15% até 2025 e 17,5% desde 2026). Amortização conta no retorno, mas não na renda.
 
 ## Limitações
 
@@ -147,15 +164,16 @@ atualizar. Se o contador estiver desligado ou bloqueado, o rodapé mostra só o 
 
 ## Como o projeto está organizado
 
-| Arquivo      | Para que serve                                                 |
-|--------------|----------------------------------------------------------------|
-| `index.html` | A página pronta. É um arquivo só e abre em qualquer navegador. |
-| `README.md`  | Este texto.                                                    |
-| `LICENSE`    | Licença MIT.                                                   |
+| Arquivo        | Para que serve                                                              |
+|----------------|-----------------------------------------------------------------------------|
+| `index.html`   | A página pronta. Abre em qualquer navegador.                                |
+| `mercado.json` | Base de 12 meses dos ativos da B3, lida pela guia Minha carteira.           |
+| `README.md`    | Este texto.                                                                 |
+| `LICENSE`      | Licença MIT.                                                                |
 
 A página é gerada por scripts em Python que não estão neste repositório. Para publicar
-uma versão nova, basta substituir o `index.html` na branch `main`: o GitHub Pages
-atualiza o site em alguns minutos.
+uma versão nova, basta substituir o `index.html` e o `mercado.json` na branch `main`: o GitHub
+Pages atualiza o site em alguns minutos. A rotina em `.github/workflows` está desligada.
 
 ## Aviso
 

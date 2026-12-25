@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Base de 12 meses de todos os FIIs, Fiagros e FI-Infra negociados na B3 e das ações do IDIV. Grava mercado.json, lido pela guia Minha carteira.
-Só usa a biblioteca padrão. Roda nos dias úteis pelo GitHub (.github/workflows/atualiza.yml) ou à mão: python3 ativos.py [--max 80]
+Só usa a biblioteca padrão. Roda nos dias úteis pelo GitHub (.github/workflows/atualiza.yml) ou à mão: python3 ativos.py [--max 80] [--sem-listados]
 
   preços       COTAHIST da B3 (arquivo do dia; se faltarem muitos dias ou o ativo for novo, o arquivo do ano), fechamento sem ajuste
   proventos    página de empresas e fundos listados da B3, consultada só quando a cota passa a ser negociada "ex" ou quando a última consulta está velha
@@ -20,7 +20,7 @@ JANELA, PAUSA, RECUSAS = 400, 3, 8  # dias corridos guardados; segundos entre co
 hoje = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
 iso, num = lambda s: f"{s[6:10]}-{s[3:5]}-{s[:2]}", lambda s: float(s.replace(".", "").replace(",", "."))
 diz = lambda *a: print(*a, flush=True)
-recusas = 0
+recusas = RECUSAS if "--sem-listados" in sys.argv else 0  # com --sem-listados, nada é pedido à página de listados: proventos, IFIX, IDIV e listas ficam como estão
 
 
 def baixa(url, tenta=3, espera=20):
@@ -151,6 +151,7 @@ def consulta(M):
     def ordem(t):
         a = A[t]; q = a.get("q", ""); tem = {ex(x[0]) for x in a["d"] + a["s"]}
         return (0 if not q else 1 if any(d not in tem and d >= q for d, _ in M["marcas"].get(t, [])) else 2, q, t)
+    if recusas >= RECUSAS: diz("proventos: consultas desligadas;", sum("q" not in a for a in A.values()), "ativos ainda sem nenhuma consulta"); return
     fila = [t for t in sorted(A, key=ordem) if ordem(t)[0] < 2 or A[t]["q"] <= str(hoje - dt.timedelta(25))][:MAX]; ok = 0
     for t in fila:
         ok += proventos(t, A[t])

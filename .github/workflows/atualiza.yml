@@ -5,10 +5,6 @@ on:
     - cron: "17 0 * * 2-6"   # 21h17 de segunda a sexta, horário de Brasília
     - cron: "43 10 * * 1-6"  # 7h43, para o caso de o arquivo da véspera ter atrasado
   workflow_dispatch:
-    inputs:
-      max:
-        description: Quantos ativos consultar na página de proventos da B3
-        default: "80"
 permissions:
   contents: write
   pages: write
@@ -21,9 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Busca os dados
-        env:
-          MAX: ${{ inputs.max || '80' }}
-        run: python3 dados/ativos.py mercado.json --max "$MAX"
+        # sem consultar a página de proventos da B3 (--sem-listados), até decidir de onde eles virão
+        run: python3 dados/ativos.py mercado.json --sem-listados
       - name: Guarda o que mudou
         env:
           GH_TOKEN: ${{ github.token }}

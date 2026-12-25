@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.11, de 24/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.12, de 24/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -39,11 +39,11 @@ os fundos, de modo que dê para:
 patrimonial da cota, e as janelas acesas mostram quanto disso o mercado paga (P/VP).
 
 **Visão geral.** Tabela com cota de mercado, valor patrimonial por cota, P/VP,
-rendimento, yield no mês e um destaque por fundo (estável, atenção ou crítico).
+rendimento, yield no mês, yield em 12 meses e um destaque por fundo (estável, atenção ou crítico).
 
-**Seletores.** Escolha um tipo de fundo, um ou vários fundos. A tabela e as fichas
-passam a mostrar só a seleção, e um resumo calcula P/VP médio, yield médio, maior
-desconto e maior yield do grupo.
+**Seletores.** Botões para o tipo de fundo e um menu para escolher um ou vários fundos. A tabela e as fichas
+passam a mostrar só a seleção, e um resumo calcula P/VP médio, yield médio no mês e em 12 meses,
+maior desconto e maior yield do grupo.
 
 **Gráficos de desempenho.** Uma segunda aba compara os fundos em 12 meses: risco e
 retorno (volatilidade contra retorno total), retorno total, dividend yield e a

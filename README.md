@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.17, de 25/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.18, de 25/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -48,7 +48,8 @@ maior desconto e maior yield do grupo.
 **Gráficos de desempenho.** Uma segunda aba avalia o retorno dos fundos em 12 meses, 2, 3 e
 5 anos ou no período máximo (até 10 anos), sempre com os rendimentos incluídos:
 
-- carteira de partes iguais: R$ 100 divididos igualmente entre os fundos, sem rebalancear;
+- carteira de partes iguais: R$ 100 divididos igualmente entre os fundos, sem rebalancear.
+  No período máximo, cada fundo entra quando estreia;
 - cada fundo contra uma referência à escolha: IFIX, Selic, IPCA, média do setor ou a
   carteira de partes iguais;
 - Sharpe, risco e retorno, dividend yield e a parte do retorno que veio da cota e dos rendimentos;
@@ -98,6 +99,9 @@ da atualização e a data das cotações.
 - Sharpe é o retorno ao ano menos a Selic ao ano, dividido pela volatilidade ao ano.
 - Nos períodos maiores que 12 meses, as comparações usam o retorno ao ano. Um fundo só
   entra em um período se tiver histórico completo nele.
+- O período máximo começa em 23/12/2016. A carteira de partes iguais e a média do setor
+  começam com os fundos já negociados; cada fundo novo entra no dia da estreia na B3, e só
+  nesse dia a divisão em partes iguais é refeita.
 - A média do setor é a dos fundos do mesmo tipo nesta página, e não a do mercado inteiro.
 - A Selic está bruta, antes do imposto de renda. O IPCA usa os últimos meses publicados.
   O IFIX não inclui Fiagros nem FI-Infra.

@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.19, de 25/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.20, de 25/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -57,9 +57,10 @@ maior desconto e maior yield do grupo.
 
 Os gráficos seguem os mesmos seletores.
 
-**Renda.** Quanto cada fundo pagou por cota em 24 meses, se o pagamento subiu ou caiu em um
-ano, se o resultado cobre o que é distribuído e uma simulação: com um valor aplicado, quanto
-teria entrado por mês.
+**Renda.** Um seletor de período (12 meses, 2, 3 e 5 anos ou máximo) vale para a guia toda:
+quanto cada fundo pagou por cota mês a mês, se o pagamento subiu ou caiu e uma simulação, com
+um valor aplicado no início do período, de quanto teria entrado por mês. Também mostra se o
+resultado cobre o que é distribuído, segundo os últimos relatórios.
 
 **Riscos.** Seis riscos de cada fundo lado a lado (rendimento, vacância, crédito, dívida,
 concentração e preço), com três níveis e a regra de cada um, e os pontos de atenção dos
@@ -118,7 +119,7 @@ da atualização e a data das cotações.
 - A Selic está bruta, antes do imposto de renda. O IPCA usa os últimos meses publicados.
   O IFIX não inclui Fiagros nem FI-Infra.
 - Dividend yield de 12 meses é a soma dos rendimentos dividida pela cota atual.
-- Na guia Renda, o mês é o de referência do rendimento. Cobertura é o resultado dividido pelo
+- Na guia Renda, o mês é aquele em que a cota passa a ser negociada sem o rendimento. Cobertura é o resultado dividido pelo
   rendimento, em até três relatórios, e pode incluir ganhos que não se repetem.
 - Os níveis de risco usam limites definidos neste projeto, descritos na própria guia. Servem
   para comparar os fundos entre si.

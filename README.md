@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.20, de 25/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.21, de 25/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -59,7 +59,8 @@ Os gráficos seguem os mesmos seletores.
 
 **Renda.** Um seletor de período (12 meses, 2, 3 e 5 anos ou máximo) vale para a guia toda:
 quanto cada fundo pagou por cota mês a mês, se o pagamento subiu ou caiu e uma simulação, com
-um valor aplicado no início do período, de quanto teria entrado por mês. Também mostra se o
+um valor aplicado no início do período, de quanto teria entrado por mês, com ou sem
+reinvestir os rendimentos. Também mostra se o
 resultado cobre o que é distribuído, segundo os últimos relatórios.
 
 **Riscos.** Seis riscos de cada fundo lado a lado (rendimento, vacância, crédito, dívida,

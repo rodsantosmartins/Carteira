@@ -4,7 +4,9 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é de dezembro de 2026 e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.10, de 24/12/2026, e cobre 14 fundos listados na B3.
+
+**Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
 ## O problema que o projeto resolve
 
@@ -28,8 +30,7 @@ os fundos, de modo que dê para:
 | Logística e industrial | VILG11, FIIB11                          |
 | Papel (CRI)            | VRTA11, RECR11                          |
 | Desenvolvimento        | TGAR11                                  |
-| Terras agrícolas       | RZTR11                                  |
-| Fiagro                 | KNCA11, CRAA11                          |
+| Agro (terras e Fiagro) | RZTR11, KNCA11, CRAA11                  |
 | FI-Infra               | JURO11, IFRA11                          |
 
 ## O que a página mostra
@@ -40,6 +41,10 @@ rendimento, yield no mês e um destaque por fundo (estável, atenção ou críti
 **Seletores.** Escolha um tipo de fundo, um ou vários fundos. A tabela e as fichas
 passam a mostrar só a seleção, e um resumo calcula P/VP médio, yield médio, maior
 desconto e maior yield do grupo.
+
+**Gráficos de desempenho.** Uma segunda aba compara os fundos em 12 meses: risco e
+retorno (volatilidade contra retorno total), retorno total, dividend yield e a
+evolução de R$ 100 aplicados em cada fundo. Os gráficos seguem os mesmos seletores.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 
@@ -55,13 +60,16 @@ desconto e maior yield do grupo.
 ## De onde vêm os dados
 
 - **Relatórios gerenciais:** documentos oficiais publicados na B3 (FNET e
-  Fundos.NET). Foram lidos 42 relatórios, três por fundo.
+  Fundos.NET). A página compara os três últimos de cada fundo.
 - **Comunicados e fatos relevantes:** B3 e listagens do Clube FII.
 - **Notícias:** veículos especializados, citados em cada item.
-- **Cota recente:** Clube FII, consultado entre 11 e 14/12/2026.
+- **Cota recente:** fechamento de 23/12/2026 no Yahoo Finance.
+- **Cotações e rendimentos de 12 meses (gráficos):** Yahoo Finance, de 23/12/2025 a
+  23/12/2026.
 
-Levantamento feito em 14/12/2026. Oito fundos já tinham o relatório de novembro;
-os outros seis estavam no de outubro.
+Levantamento atualizado em 24/12/2026. Doze fundos já tinham o relatório de novembro;
+TGAR11 e FIIB11 estavam no de outubro. O rodapé da página mostra a versão, o horário
+da atualização e a data das cotações.
 
 ## Como os números foram tratados
 
@@ -71,6 +79,11 @@ os outros seis estavam no de outubro.
 - Quando o relatório não informa um número, a ficha mostra "n/d" ou explica como
   ele foi calculado. Valores calculados aparecem com "≈".
 - As médias do resumo são simples, sem ponderar pelo tamanho dos fundos.
+- Nos gráficos, retorno total é a variação da cota mais os rendimentos reinvestidos
+  na data ex. Volatilidade é o desvio-padrão dos retornos diários, anualizado.
+  Dividend yield de 12 meses é a soma dos rendimentos dividida pela cota atual.
+- Cotações com erro evidente de unidade na fonte são descartadas (ocorreu em três
+  dias do XPML11).
 
 ## Limitações
 
@@ -84,25 +97,15 @@ os outros seis estavam no de outubro.
 
 ## Como o projeto está organizado
 
-| Arquivo                      | Para que serve                                             |
-|------------------------------|------------------------------------------------------------|
-| `index.html`                 | A página pronta. É um arquivo só e abre em qualquer navegador. |
-| `build.py`                   | Gera o `index.html`. Guarda todos os dados e o visual.      |
-| `COMO-PUBLICAR-NO-GITHUB.md` | Passo a passo para subir o projeto e ativar o GitHub Pages. |
-| `LICENSE`                    | Licença MIT.                                                |
+| Arquivo      | Para que serve                                                 |
+|--------------|----------------------------------------------------------------|
+| `index.html` | A página pronta. É um arquivo só e abre em qualquer navegador. |
+| `README.md`  | Este texto.                                                    |
+| `LICENSE`    | Licença MIT.                                                   |
 
-## Como atualizar para um novo mês
-
-1. Baixe os novos relatórios na B3.
-2. Em `build.py`, atualize as três listas de dados:
-   - `FUNDS`: indicadores, resumo, pontos de atenção e notícias de cada fundo;
-   - `HIST`: a linha de cada um dos três últimos relatórios;
-   - `VID`: os vídeos.
-3. Rode `python3 build.py`. Só precisa de Python 3, sem pacotes extras.
-4. Envie o novo `index.html` para o repositório.
-
-Para incluir ou tirar um fundo, acrescente ou remova a entrada dele nas três listas.
-As cores ficam no bloco `:root` do CSS, dentro do mesmo arquivo.
+A página é gerada por scripts em Python que não estão neste repositório. Para publicar
+uma versão nova, basta substituir o `index.html` na branch `main`: o GitHub Pages
+atualiza o site em alguns minutos.
 
 ## Aviso
 

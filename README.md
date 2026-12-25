@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.18, de 25/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.19, de 25/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -45,7 +45,7 @@ rendimento, yield no mês, yield em 12 meses e um destaque por fundo (estável, 
 passam a mostrar só a seleção, e um resumo calcula P/VP médio, yield médio no mês e em 12 meses,
 maior desconto e maior yield do grupo.
 
-**Gráficos de desempenho.** Uma segunda aba avalia o retorno dos fundos em 12 meses, 2, 3 e
+**Desempenho.** Esta guia avalia o retorno dos fundos em 12 meses, 2, 3 e
 5 anos ou no período máximo (até 10 anos), sempre com os rendimentos incluídos:
 
 - carteira de partes iguais: R$ 100 divididos igualmente entre os fundos, sem rebalancear.
@@ -56,6 +56,18 @@ maior desconto e maior yield do grupo.
 - evolução de R$ 100 em cada fundo e a tabela com todos os números.
 
 Os gráficos seguem os mesmos seletores.
+
+**Renda.** Quanto cada fundo pagou por cota em 24 meses, se o pagamento subiu ou caiu em um
+ano, se o resultado cobre o que é distribuído e uma simulação: com um valor aplicado, quanto
+teria entrado por mês.
+
+**Riscos.** Seis riscos de cada fundo lado a lado (rendimento, vacância, crédito, dívida,
+concentração e preço), com três níveis e a regra de cada um, e os pontos de atenção dos
+relatórios reunidos por tema.
+
+**Minha carteira.** Quem visita digita quantas cotas tem e vê valor, peso, renda mensal, P/VP
+e quanto está em risco alto. As quantidades ficam só no navegador (`localStorage`) e não são
+enviadas para nenhum servidor.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 
@@ -106,6 +118,10 @@ da atualização e a data das cotações.
 - A Selic está bruta, antes do imposto de renda. O IPCA usa os últimos meses publicados.
   O IFIX não inclui Fiagros nem FI-Infra.
 - Dividend yield de 12 meses é a soma dos rendimentos dividida pela cota atual.
+- Na guia Renda, o mês é o de referência do rendimento. Cobertura é o resultado dividido pelo
+  rendimento, em até três relatórios, e pode incluir ganhos que não se repetem.
+- Os níveis de risco usam limites definidos neste projeto, descritos na própria guia. Servem
+  para comparar os fundos entre si.
 - As cotas do HGBS11 foram ajustadas pelos desdobramentos de 2018 e de 2025. Direitos de
   subscrição não entram na conta.
 

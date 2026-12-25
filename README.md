@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.25, de 25/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.26, de 25/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -108,6 +108,10 @@ aqui. Os arquivos são lidos no próprio navegador, sem envio.
   demais, os dados abertos da CVM (informe mensal dos FIIs e dos Fiagros, informe diário dos
   FI-Infra).
 - **IFIX e IDIV:** fechamento diário da B3.
+- **Última cotação em Minha carteira:** uma planilha do Google com a função `GOOGLEFINANCE`,
+  publicada em CSV, com atraso de até 20 minutos. A página baixa a lista inteira, sem dizer quais
+  ativos a pessoa tem. Quando falta a cotação ou a planilha não responde, vale o fechamento de
+  `mercado.json`. O retorno e os gráficos usam sempre os fechamentos da B3.
 - **Selic e IPCA:** Banco Central, séries 11 e 433.
 
 Levantamento atualizado em 25/12/2026. Dezesseis fundos já tinham o relatório de novembro;

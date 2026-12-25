@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.12, de 24/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.13, de 24/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -45,20 +45,28 @@ rendimento, yield no mês, yield em 12 meses e um destaque por fundo (estável, 
 passam a mostrar só a seleção, e um resumo calcula P/VP médio, yield médio no mês e em 12 meses,
 maior desconto e maior yield do grupo.
 
-**Gráficos de desempenho.** Uma segunda aba compara os fundos em 12 meses: risco e
-retorno (volatilidade contra retorno total), retorno total, dividend yield e a
-evolução de R$ 100 aplicados em cada fundo, um quadro por fundo. Os gráficos seguem os mesmos seletores.
+**Gráficos de desempenho.** Uma segunda aba avalia o retorno dos fundos em 12 meses, 2, 3 e
+5 anos ou no período máximo (até 10 anos), sempre com os rendimentos incluídos:
+
+- carteira de partes iguais: R$ 100 divididos igualmente entre os fundos, sem rebalancear;
+- cada fundo contra uma referência à escolha: IFIX, Selic, IPCA, média do setor ou a
+  carteira de partes iguais;
+- Sharpe, risco e retorno, dividend yield e a parte do retorno que veio da cota e dos rendimentos;
+- evolução de R$ 100 em cada fundo e a tabela com todos os números.
+
+Os gráficos seguem os mesmos seletores.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 
 1. Indicadores do relatório mais recente.
-2. Os três últimos relatórios lado a lado: cota, valor patrimonial, rendimento,
+2. Retorno comparado em três períodos: contra o setor, IFIX, Selic e IPCA, com Sharpe.
+3. Os três últimos relatórios lado a lado: cota, valor patrimonial, rendimento,
    resultado, um indicador próprio do segmento e o destaque do mês.
-3. O relatório mais recente em detalhe.
-4. Pontos de atenção.
-5. Notícias e comunicados, com data e fonte.
-6. Vídeos do YouTube sobre o fundo.
-7. Link para o PDF oficial de cada relatório.
+4. O relatório mais recente em detalhe.
+5. Pontos de atenção.
+6. Notícias e comunicados, com data e fonte.
+7. Vídeos do YouTube sobre o fundo.
+8. Link para o PDF oficial de cada relatório.
 
 ## De onde vêm os dados
 
@@ -66,9 +74,12 @@ evolução de R$ 100 aplicados em cada fundo, um quadro por fundo. Os gráficos 
   Fundos.NET). A página compara os três últimos de cada fundo.
 - **Comunicados e fatos relevantes:** B3 e listagens do Clube FII.
 - **Notícias:** veículos especializados, citados em cada item.
-- **Cota recente:** fechamento de 23/12/2026 no Yahoo Finance.
-- **Cotações e rendimentos de 12 meses (gráficos):** Yahoo Finance, de 23/12/2025 a
-  23/12/2026.
+- **Cotações:** séries históricas da B3, fechamento diário de 23/12/2016 a 23/12/2026.
+- **Rendimentos:** B3 nos últimos 12 meses; antes disso, Investidor10, com as datas
+  conferidas com as marcas de ex-rendimento da B3. Dois pagamentos antigos do IFRA11
+  vieram do relatório do gestor.
+- **IFIX:** fechamento diário da B3.
+- **Selic e IPCA:** Banco Central, séries 11 e 433.
 
 Levantamento atualizado em 24/12/2026. Doze fundos já tinham o relatório de novembro;
 TGAR11 e FIIB11 estavam no de outubro. O rodapé da página mostra a versão, o horário
@@ -82,11 +93,17 @@ da atualização e a data das cotações.
 - Quando o relatório não informa um número, a ficha mostra "n/d" ou explica como
   ele foi calculado. Valores calculados aparecem com "≈".
 - As médias do resumo são simples, sem ponderar pelo tamanho dos fundos.
-- Nos gráficos, retorno total é a variação da cota mais os rendimentos reinvestidos
-  na data ex. Volatilidade é o desvio-padrão dos retornos diários, anualizado.
-  Dividend yield de 12 meses é a soma dos rendimentos dividida pela cota atual.
-- Cotações com erro evidente de unidade na fonte são descartadas (ocorreu em três
-  dias do XPML11).
+- Retorno total é a variação da cota mais os rendimentos, reinvestidos no fechamento da
+  data ex. Volatilidade é o desvio-padrão dos retornos diários, anualizado.
+- Sharpe é o retorno ao ano menos a Selic ao ano, dividido pela volatilidade ao ano.
+- Nos períodos maiores que 12 meses, as comparações usam o retorno ao ano. Um fundo só
+  entra em um período se tiver histórico completo nele.
+- A média do setor é a dos fundos do mesmo tipo nesta página, e não a do mercado inteiro.
+- A Selic está bruta, antes do imposto de renda. O IPCA usa os últimos meses publicados.
+  O IFIX não inclui Fiagros nem FI-Infra.
+- Dividend yield de 12 meses é a soma dos rendimentos dividida pela cota atual.
+- As cotas do HGBS11 foram ajustadas pelos desdobramentos de 2018 e de 2025. Direitos de
+  subscrição não entram na conta.
 
 ## Limitações
 
@@ -97,6 +114,13 @@ da atualização e a data das cotações.
   números-chave foram conferidos no texto dos PDFs, mas vale checar no documento
   original antes de usar um dado para decidir.
 - Os vídeos listados são, na maioria, anteriores aos relatórios mais recentes.
+- O Sharpe de 12 meses muda muito com um único mês ruim. Os períodos maiores são mais
+  confiáveis, e retorno passado não garante retorno futuro.
+
+## Contagem de visitas
+
+A página usa o GoatCounter para contar visitas. Ele não usa cookies e não guarda o
+endereço IP de quem visita.
 
 ## Como o projeto está organizado
 

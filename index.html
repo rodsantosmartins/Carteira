@@ -624,7 +624,7 @@ const BASE={"d0":"2016-12-23","g":"311141111311113111131213111131111311113111151
 (async()=>{for(const p of ['/Carteira','/Carteira/'])try{
   const r=await fetch('https://rodsantosmartins.goatcounter.com/counter/'+encodeURIComponent(p)+'.json'); if(!r.ok)continue;
   const n=+String((await r.json()).count).replace(/\D/g,''); if(!n)continue;
-  const b=document.createElement('b'); b.textContent=n.toLocaleString('pt-BR')+(n===1?' visita':' visitas'); document.getElementById('visitas').replaceChildren(b,', contadas pelo GoatCounter sem cookies'); return;
+  const b=document.createElement('b'); b.textContent=n.toLocaleString('pt-BR')+(n===1?' visita':' visitas'); document.getElementById('visitas').replaceChildren(b,' (GoatCounter, sem cookies)'); return;
 }catch(e){}})();
 </script>
 </body>

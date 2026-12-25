@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.10, de 24/12/2026, e cobre 14 fundos listados na B3.
+A edição atual é a versão 1.11, de 24/12/2026, e cobre 14 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -35,6 +35,9 @@ os fundos, de modo que dê para:
 
 ## O que a página mostra
 
+**Abertura.** Uma rua de 14 prédios, um por fundo. O prédio inteiro é o valor
+patrimonial da cota, e as janelas acesas mostram quanto disso o mercado paga (P/VP).
+
 **Visão geral.** Tabela com cota de mercado, valor patrimonial por cota, P/VP,
 rendimento, yield no mês e um destaque por fundo (estável, atenção ou crítico).
 
@@ -44,7 +47,7 @@ desconto e maior yield do grupo.
 
 **Gráficos de desempenho.** Uma segunda aba compara os fundos em 12 meses: risco e
 retorno (volatilidade contra retorno total), retorno total, dividend yield e a
-evolução de R$ 100 aplicados em cada fundo. Os gráficos seguem os mesmos seletores.
+evolução de R$ 100 aplicados em cada fundo, um quadro por fundo. Os gráficos seguem os mesmos seletores.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 

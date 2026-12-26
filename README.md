@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.28, de 26/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.29, de 26/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -88,8 +88,10 @@ da B3, a página refaz a carteira dia a dia desde o último pregão do ano anter
 
 Um botão abre um exemplo com uma carteira inventada. Taxas e imposto sobre vendas não entram.
 
-**Importar da B3.** Passo a passo para baixar os extratos na Área do Investidor da B3 e abrir
-aqui. Os arquivos são lidos no próprio navegador, sem envio.
+**Importar da B3.** Passo a passo, num quadro só, para baixar os quatro extratos na Área do
+Investidor da B3 e abrir aqui: posição de hoje, negociação do ano, posição do fim do ano
+anterior (ou o relatório consolidado anual) e movimentação do ano. Os arquivos são lidos no
+próprio navegador, sem envio.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 

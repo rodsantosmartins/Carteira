@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.27, de 26/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.28, de 26/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -76,6 +76,18 @@ os proventos e a comparação com IFIX, IDIV, Selic e IPCA. As quantidades ficam
 para guardar uma cópia em arquivo. Esta parte lê os dados de `mercado.json`; sem ele, só os 18
 fundos com ficha têm preço.
 
+**O seu desempenho no ano**, em Minha carteira. Com os extratos de Negociação, Movimentação e Posição
+da B3, a página refaz a carteira dia a dia desde o último pregão do ano anterior e mostra:
+
+- *Patrimônio:* ganho em reais, rentabilidade pelo método de cotas, comparação com IFIX, IDIV, Selic e
+  IPCA (também com os mesmos aportes, em reais), valor da carteira contra o dinheiro colocado, cada mês
+  do ano, a maior queda e quanto a carteira do início teria rendido sem nenhuma compra nem venda;
+- *Proventos:* rendimentos, dividendos, juros sobre capital próprio, amortizações e bonificações, por
+  mês, por tipo e por ativo, e o que ainda falta receber;
+- *Cada ativo:* ganho, rentabilidade, proventos, quantidades, compras e vendas.
+
+Um botão abre um exemplo com uma carteira inventada. Taxas e imposto sobre vendas não entram.
+
 **Importar da B3.** Passo a passo para baixar os extratos na Área do Investidor da B3 e abrir
 aqui. Os arquivos são lidos no próprio navegador, sem envio.
 
@@ -145,6 +157,9 @@ da atualização e a data das cotações.
 - As cotas foram ajustadas pelos desdobramentos do HGBS11 (2018 e 2025), do HGLG11 (2018) e do
   RBRX11 (2023). BTLG11 e PCIP11 incluem o período com os códigos antigos, TRXL11 e CVBI11.
   Direitos de subscrição não entram na conta.
+- No desempenho do ano, a rentabilidade de cada dia é (valor no fim do dia + vendas + proventos) dividido por
+  (valor na véspera + compras), e os dias se acumulam. O provento conta no dia em que a cota passa a ser
+  negociada sem ele; na parte Proventos, com o extrato, conta no dia em que caiu na conta.
 - Em Minha carteira, os juros sobre capital próprio entram sem o imposto retido na fonte
   (15% até 2025 e 17,5% desde 2026). Amortização conta no retorno, mas não na renda.
 

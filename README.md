@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.29, de 26/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.31, de 26/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -86,7 +86,10 @@ da B3, a página refaz a carteira dia a dia desde o último pregão do ano anter
   mês, por tipo e por ativo, e o que ainda falta receber;
 - *Cada ativo:* ganho, rentabilidade, proventos, quantidades, compras e vendas.
 
-Um botão abre um exemplo com uma carteira inventada. Taxas e imposto sobre vendas não entram.
+Um botão abre um exemplo com uma carteira inventada. Taxas e imposto sobre vendas não entram. O que está
+emprestado conta na quantidade, e a taxa recebida aparece nos proventos. Na Movimentação, a saída e a
+volta de um empréstimo se parecem com uma venda e uma compra: a página separa as que reconhece e, se
+faltar a Negociação, avisa que o resultado é aproximado.
 
 **Importar da B3.** Passo a passo, num quadro só, para baixar os quatro extratos na Área do
 Investidor da B3 e abrir aqui: posição de hoje, negociação do ano, posição do fim do ano

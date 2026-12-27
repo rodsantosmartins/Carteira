@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.31, de 26/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.32, de 26/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -80,8 +80,13 @@ fundos com ficha têm preço.
 da B3, a página refaz a carteira dia a dia desde o último pregão do ano anterior e mostra:
 
 - *Patrimônio:* ganho em reais, rentabilidade pelo método de cotas, comparação com IFIX, IDIV, Selic e
-  IPCA (também com os mesmos aportes, em reais), valor da carteira contra o dinheiro colocado, cada mês
-  do ano, a maior queda e quanto a carteira do início teria rendido sem nenhuma compra nem venda;
+  IPCA (também com os mesmos aportes, em reais), cada mês do ano, a maior queda e quanto a carteira do
+  início teria rendido sem nenhuma compra nem venda;
+- *Desde a compra:* quanto a pessoa pagou pelo que tem, pelo custo médio, quanto isso vale hoje, o
+  resultado que já havia no início do ano e o que veio depois. O custo sai da Negociação dos anos
+  anteriores, que a B3 oferece desde dezembro de 2019, com os desdobramentos, grupamentos, bonificações
+  e trocas de código do período. Ele só vale quando a quantidade refeita bate com a posição do início do
+  ano; onde não bate, a página pede o total pago. Nada disso muda o resultado do ano;
 - *Proventos:* rendimentos, dividendos, juros sobre capital próprio, amortizações e bonificações, por
   mês, por tipo e por ativo, e o que ainda falta receber;
 - *Cada ativo:* ganho, rentabilidade, proventos, quantidades, compras e vendas.
@@ -91,10 +96,10 @@ emprestado conta na quantidade, e a taxa recebida aparece nos proventos. Na Movi
 volta de um empréstimo se parecem com uma venda e uma compra: a página separa as que reconhece e, se
 faltar a Negociação, avisa que o resultado é aproximado.
 
-**Importar da B3.** Passo a passo, num quadro só, para baixar os quatro extratos na Área do
-Investidor da B3 e abrir aqui: posição de hoje, negociação do ano, posição do fim do ano
-anterior (ou o relatório consolidado anual) e movimentação do ano. Os arquivos são lidos no
-próprio navegador, sem envio.
+**Importar da B3.** Passo a passo, num quadro só, para baixar os extratos na Área do Investidor
+da B3 e abrir aqui: posição de hoje, negociação do ano, posição do fim do ano anterior (ou o
+relatório consolidado anual), movimentação do ano e, se a pessoa quiser, a negociação dos outros
+anos. Os arquivos são lidos no próprio navegador, sem envio.
 
 **Ficha de cada fundo**, sempre na mesma ordem:
 
@@ -124,6 +129,8 @@ próprio navegador, sem envio.
 - **Valor patrimonial da cota em Minha carteira:** nos 18 fundos com ficha, o do relatório; nos
   demais, os dados abertos da CVM (informe mensal dos FIIs e dos Fiagros, informe diário dos
   FI-Infra).
+- **Desdobramentos, grupamentos, bonificações e trocas de código desde dezembro de 2019:** a mesma
+  consolidação de fontes públicas, com cada fator confirmado pela mudança do preço na B3 (`antigos.py`).
 - **IFIX e IDIV:** fechamento diário da B3.
 - **Última cotação em Minha carteira:** uma planilha do Google com a função `GOOGLEFINANCE`,
   publicada em CSV, com atraso de até 20 minutos. A página baixa a lista inteira, sem dizer quais

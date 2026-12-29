@@ -4,7 +4,7 @@ Uma página única que reúne, para cada fundo de uma carteira, o que normalment
 está espalhado em vários lugares: os últimos relatórios gerenciais, os indicadores
 principais, as notícias e os comunicados oficiais.
 
-A edição atual é a versão 1.32, de 26/12/2026, e cobre 18 fundos listados na B3.
+A edição atual é a versão 1.33, de 29/12/2026, e cobre 18 fundos listados na B3.
 
 **Página no ar:** https://rodsantosmartins.github.io/Carteira/
 
@@ -76,7 +76,18 @@ os proventos e a comparação com IFIX, IDIV, Selic e IPCA. As quantidades ficam
 para guardar uma cópia em arquivo. Esta parte lê os dados de `mercado.json`; sem ele, só os 18
 fundos com ficha têm preço.
 
-**O seu desempenho no ano**, em Minha carteira. Com os extratos de Negociação, Movimentação e Posição
+Com uma carteira preenchida, a guia se divide em quatro partes:
+
+- *Painel:* o resumo do que interessa no dia a dia. Traz a rentabilidade contra IFIX, Ibovespa e CDI em
+  até quatro períodos, o patrimônio mês a mês, a composição por tipo de ativo, os proventos do mês, os
+  próximos pagamentos já anunciados, as maiores altas e baixas e os comunicados recentes enviados à CVM;
+- *Ativos:* a lista, com o que a pessoa digitou, os pesos e os riscos;
+- *No ano:* o desempenho feito com os extratos da B3, descrito abaixo;
+- *12 meses:* as quantidades de hoje, como se estivessem na carteira há um ano, e a renda mês a mês.
+
+No Painel, com os extratos, valem as compras e vendas do ano. Sem eles, valem as quantidades de hoje.
+
+**O seu desempenho no ano**, na parte No ano de Minha carteira. Com os extratos de Negociação, Movimentação e Posição
 da B3, a página refaz a carteira dia a dia desde o último pregão do ano anterior e mostra:
 
 - *Patrimônio:* ganho em reais, rentabilidade pelo método de cotas, comparação com IFIX, IDIV, Selic e
@@ -136,9 +147,12 @@ anos. Os arquivos são lidos no próprio navegador, sem envio.
   publicada em CSV, com atraso de até 20 minutos. A página baixa a lista inteira, sem dizer quais
   ativos a pessoa tem. Quando falta a cotação ou a planilha não responde, vale o fechamento de
   `mercado.json`. O retorno e os gráficos usam sempre os fechamentos da B3.
-- **Selic e IPCA:** Banco Central, séries 11 e 433.
+- **Selic, IPCA e CDI:** Banco Central, séries 11, 433 e 12.
+- **Ibovespa no Painel:** o fechamento na B3 do BOVA11, fundo que segue o índice.
+- **Comunicados no Painel:** dados abertos da CVM, com fatos relevantes, comunicados, avisos, assembleias,
+  relatórios e resultados dos 30 dias anteriores à atualização da base (`avisos.json`).
 
-Levantamento atualizado em 25/12/2026. Dezesseis fundos já tinham o relatório de novembro;
+Levantamento dos relatórios atualizado em 25/12/2026. Dezesseis fundos já tinham o relatório de novembro;
 TGAR11 e FIIB11 estavam no de outubro. O rodapé da página mostra a versão, o horário
 da atualização e a data das cotações.
 
@@ -199,11 +213,12 @@ atualizar. Se o contador estiver desligado ou bloqueado, o rodapé mostra só o 
 |----------------|-----------------------------------------------------------------------------|
 | `index.html`   | A página pronta. Abre em qualquer navegador.                                |
 | `mercado.json` | Base de 12 meses dos ativos da B3, lida pela guia Minha carteira.           |
+| `avisos.json`  | Comunicados recentes dos ativos, lidos pelo Painel.                         |
 | `README.md`    | Este texto.                                                                 |
 | `LICENSE`      | Licença MIT.                                                                |
 
 A página é gerada por scripts em Python que não estão neste repositório. Para publicar
-uma versão nova, basta substituir o `index.html` e o `mercado.json` na branch `main`: o GitHub
+uma versão nova, basta substituir o `index.html`, o `mercado.json` e o `avisos.json` na branch `main`: o GitHub
 Pages atualiza o site em alguns minutos. A rotina em `.github/workflows` está desligada.
 
 ## Aviso
